@@ -45,7 +45,7 @@ const Pillars: React.FC = () => {
           <p className="section-subtitle">{t('pillars.subtitle')}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-6 items-stretch">
           {pillars.map((pillar, index) => {
             const Icon = pillar.icon;
             return (
@@ -55,10 +55,11 @@ const Pillars: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="h-full"
               >
-                <Link to={pillar.href} className="block group">
-                  <div className="premium-card p-8 h-full">
-                    <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                <Link to={pillar.href} className="block group h-full">
+                  <div className="premium-card p-8 h-full flex flex-col">
+                    <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300 flex-shrink-0">
                       <Icon className="w-6 h-6 text-accent group-hover:text-accent-foreground transition-colors duration-300" />
                     </div>
 
@@ -68,11 +69,11 @@ const Pillars: React.FC = () => {
                     <p className="text-primary text-sm font-medium mb-3">
                       {t(pillar.subtitleKey)}
                     </p>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-1">
                       {t(pillar.descKey)}
                     </p>
 
-                    <div className="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-3 transition-all duration-300">
+                    <div className="flex items-center gap-2 text-accent text-sm font-medium group-hover:gap-3 transition-all duration-300 mt-auto">
                       <span>{t('hero.cta.learn')}</span>
                       <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
                     </div>

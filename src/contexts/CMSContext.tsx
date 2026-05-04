@@ -24,7 +24,7 @@ const defaultContent: Record<string, CMSContent> = {
     content: {
       title_en: 'CAPITALMED',
       title_ar: 'كابيتال ميد',
-      tagline_en: 'Trusted for Life',
+      tagline_en: 'The Capital Med in the Middle East',
       tagline_ar: 'موثوق به مدى الحياة',
     },
     lastUpdated: new Date(),

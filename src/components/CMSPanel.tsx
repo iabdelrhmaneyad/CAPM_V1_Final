@@ -84,7 +84,7 @@ const CMSPanel: React.FC = () => {
                     <Label htmlFor="tagline_en">Tagline (English)</Label>
                     <Input
                       id="tagline_en"
-                      defaultValue={content['home-hero']?.content?.tagline_en || 'Trusted for Life'}
+                      defaultValue={content['home-hero']?.content?.tagline_en || 'The Capital Med in the Middle East'}
                       onChange={(e) => handleInputChange('tagline_en', e.target.value)}
                       className="mt-1"
                     />

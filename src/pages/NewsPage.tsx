@@ -3,16 +3,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, User, ArrowRight, ChevronDown, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
 
 import heroHospital from '@/assets/hero-hospital.jpg';
 import adminBuilding from '@/assets/admin-building.png';
 import hospitalInterior from '@/assets/hero-hospital-interior.jpg';
 import hospitalAerial from '@/assets/hero-hospital-aerial.jpg';
 import ecosystem from '@/assets/ecosystem-2.png';
+import chairmanPortrait from '@/assets/chairman-portrait.png';
+import campusAerial from '@/assets/campus-aerial-day2.jpeg';
+import newsHks from '@/assets/news-ehcs-hks.jpg';
+import newsDental from '@/assets/news-ehcs-dental.webp';
+import newsArab from '@/assets/news-ehcs-arab.jpg';
+import newsJohnson from '@/assets/news-ehcs-johnson.jpg';
+import newsTabreed from '@/assets/news-ehcs-tabreed.jpg';
+import newsIfc from '@/assets/news-ehcs-ifc.jpg';
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
@@ -21,35 +26,6 @@ const NewsPage: React.FC = () => {
   const { t, language, isRTL } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
   const [expandedId, setExpandedId] = useState<number | null>(null);
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribing, setSubscribing] = useState(false);
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const email = newsletterEmail.trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast.error(language === 'ar' ? 'يرجى إدخال بريد إلكتروني صحيح' : 'Please enter a valid email address');
-      return;
-    }
-    setSubscribing(true);
-    try {
-      const { error } = await supabase.from('newsletter_subscribers' as any).insert({ email } as any);
-      if (error) {
-        if (error.code === '23505') {
-          toast.info(language === 'ar' ? 'أنت مشترك بالفعل!' : 'You are already subscribed!');
-        } else {
-          throw error;
-        }
-      } else {
-        toast.success(language === 'ar' ? 'تم الاشتراك بنجاح!' : 'Successfully subscribed!');
-        setNewsletterEmail('');
-      }
-    } catch {
-      toast.error(language === 'ar' ? 'حدث خطأ، حاول مرة أخرى' : 'Something went wrong, please try again');
-    } finally {
-      setSubscribing(false);
-    }
-  };
 
   const categories = [
     { key: 'All', label: t('news.categories.all') },
@@ -60,8 +36,66 @@ const NewsPage: React.FC = () => {
     { key: 'Community', label: t('news.categories.community') },
   ];
 
+  const ehcsArticles = [
+    {
+      id: 101, category: 'Partnerships', date: '16 Feb 2025', author: 'EHCS', image: newsArab,
+      title: 'Dr. Hassan El-Kalla at Arab Health 2025 Strategic Roundtable',
+      excerpt: 'Dr. El-Kalla participated in the Strategic Healthcare Challenges Roundtable in Dubai, invited by Medtronic.',
+      fullContent: 'Dr. Hassan El-Kalla participated in the "Strategic Healthcare Challenges Roundtable" at Arab Health 2025 in Dubai, following a special invitation from Medtronic. This important event brought together senior executives and CEOs from hospitals across the EurAsia region, providing a platform to discuss key healthcare challenges and explore how Medtronic can help transform healthcare delivery in emerging markets. Additionally, Dr. Hassan met with the HKS team to discuss the continuation of the mutual successful collaboration on the Mega Project CAPITALMED HealthCare City.',
+    },
+    {
+      id: 102, category: 'Partnerships', date: '11 Feb 2025', author: 'EHCS', image: newsHks,
+      title: 'HKS Visited the CapitalMed Project',
+      excerpt: 'Architect Ala Hason, Regional Business Development Director at HKS, toured the CapitalMed site with the EHCS team.',
+      fullContent: 'Architect Ala Hason, the Regional Business Development Director and Principal at HKS, visited the CapitalMed Project and enjoyed a tour with the EHCS team. It is a great opportunity for fruitful collaboration and insight sharing between HKS and EHCS.',
+    },
+    {
+      id: 103, category: 'Partnerships', date: '16 Jan 2025', author: 'EHCS', image: newsDental,
+      title: 'CapitalMed Dental Team Visits Planmeca Showroom in Finland',
+      excerpt: 'The dental team visited the PLANMECA showroom in Finland, hosted by CONCEPT Co. and CEO Mr. Hikki.',
+      fullContent: 'CapitalMed Dental team representatives were offered a kind invitation from CONCEPT Co. to visit PLANMECA showroom in Finland. The team were personally welcomed by Mr. Hikki, the company\'s owner and CEO. The visit was both informative and productive. The company demonstrated its expertise in advanced dental equipment manufacturing, with a clear focus on maintaining high standards and quality control in manufacturing. Most products meet CapMed standards and align with the image we aim to achieve for CapitalMed.',
+    },
+    {
+      id: 104, category: 'Partnerships', date: '23 Feb 2023', author: 'EHCS', image: newsJohnson,
+      title: 'Johnson Controls Signs Agreement with EHCS to Power CapitalMed',
+      excerpt: 'Johnson Controls Arabia (Egypt) signs a deal to power the largest Medical City in the Middle East with smart building solutions.',
+      fullContent: 'Johnson Controls Arabia (Egypt) signed an agreement with Egyptians for Healthcare Services (EHCS) to power the largest Medical City in the Middle East — CapitalMed — with cutting-edge integrated smart building management solutions to maximize the safety, comfort, efficiency, and sustainability of operations within the smart city.',
+    },
+    {
+      id: 105, category: 'Partnerships', date: '14 Sep 2022', author: 'EHCS', image: newsTabreed,
+      title: 'EHCS Joins Forces with Tabreed for District Energy Services',
+      excerpt: 'EHCS signed two agreements with Tabreed to design and operate a district cooling and heating plant for CapitalMed.',
+      fullContent: 'The private healthcare developer, Egyptians for Health Care Services (EHCS), signed on 13 September 2022 two agreements with Tabreed, the UAE-headquartered District Energy company, to be accountable for the design, engineering, procurement and construction of a district cooling and heating plant and the related distribution network for CapitalMed Healthcare City. EHCS invited Tabreed to build, own and operate a bespoke district energy plant via a lease agreement and 30-year service provision agreement.',
+    },
+    {
+      id: 106, category: 'Partnerships', date: '28 Jun 2022', author: 'EHCS', image: newsIfc,
+      title: 'IFC Partners with EHCS to Support Construction of CapitalMed',
+      excerpt: 'IFC partnered with EHCS to support the construction and operation of CapitalMed, a sprawling medical hub near Cairo.',
+      fullContent: 'IFC today partnered with private healthcare developer Egyptians for Health Care Services (EHCS) to support the construction and operation of CapitalMed, a sprawling medical hub on the outskirts of Cairo. IFC will advise EHCS on designing, structuring, budgeting, and managing the project while identifying strategic investors. Upon full completion, CapitalMed will feature more than 4,000 beds, 700 ICUs, and 70 operating rooms. The center is designed to help bolster Egypt\'s healthcare system, which faces a shortage of hospital beds, especially in critical care units.',
+    },
+  ];
+
   const articles = language === 'ar'
     ? [
+      ...ehcsArticles.map(a => ({ ...a,
+        title: [
+          'د. حسن القلعة يشارك في قمة Arab Health 2025 في دبي',
+          'فريق HKS يزور مشروع كابيتال ميد',
+          'فريق أسنان كابيتال ميد يزور معرض Planmeca في فنلندا',
+          'جونسون كونترولز توقّع اتفاقية مع EHCS لتشغيل كابيتال ميد',
+          'EHCS تتحد مع Tabreed لتقديم خدمات الطاقة المنطقية',
+          'IFC تتشارك مع EHCS لدعم إنشاء كابيتال ميد',
+        ][ehcsArticles.indexOf(a)],
+        excerpt: [
+          'شارك في مائدة مستديرة حول التحديات الاستراتيجية للرعاية الصحية بدعوة من Medtronic.',
+          'قام المهندس علاء حسون من HKS بجولة ميدانية مع فريق EHCS في موقع المشروع.',
+          'تلقّى الفريق دعوة لزيارة معرض PLANMECA في فنلندا واطّلع على أحدث معدات طب الأسنان.',
+          'وقّعت جونسون كونترولز اتفاقية لتشغيل أكبر مدينة طبية في الشرق الأوسط بحلول المباني الذكية.',
+          'وقّعت EHCS اتفاقيتين مع Tabreed لتصميم وتشغيل محطة تبريد وتدفئة لكابيتال ميد.',
+          'تشركت IFC مع EHCS لدعم تشييد وتشغيل مدينة كابيتال ميد الطبية قرب القاهرة.',
+        ][ehcsArticles.indexOf(a)],
+        author: 'EHCS',
+      })),
       {
         id: 1, title: 'كابيتال ميد تعلن عن إطلاق المرحلة الأولى', category: 'Announcements', excerpt: 'المستشفى الجامعي يستقبل أول مرضاه.', date: '٧ يناير ٢٠٢٦', author: 'الاتصالات المؤسسية', image: heroHospital,
         fullContent: 'يسعدنا الإعلان عن أن المستشفى الجامعي في كابيتال ميد قد استقبل أول مرضاه في إنجاز تاريخي. تضم المرحلة الأولى مستشفى بسعة 500 سرير مجهزة بأحدث التقنيات الطبية، ومركز أبحاث متكامل، ومرافق تعليمية للطلاب والأطباء المقيمين. يمثل هذا الإنجاز نقطة تحول في تقديم الرعاية الصحية في مصر والمنطقة.'
@@ -84,6 +118,7 @@ const NewsPage: React.FC = () => {
       },
     ]
     : [
+      ...ehcsArticles,
       {
         id: 1, title: 'CAPITALMED Announces Phase 1 Launch', category: 'Announcements', excerpt: 'The University Hospital welcomes its first patients.', date: '07 Jan 2026', author: 'Corporate Communications', image: heroHospital,
         fullContent: 'We are thrilled to announce that the CapitalMed University Hospital has welcomed its first patients in a historic milestone. Phase 1 features a 500-bed hospital equipped with cutting-edge medical technology, an integrated research center, and educational facilities for students and resident physicians. This achievement represents a turning point in healthcare delivery across Egypt and the region.'
@@ -191,22 +226,14 @@ const NewsPage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             className="premium-card p-8 text-center max-w-lg mx-auto">
             <h2 className="text-xl font-bold mb-3">{t('news.newsletter.title')}</h2>
-            <p className="text-muted-foreground text-sm mb-5">{t('news.newsletter.subtitle')}</p>
-            <form onSubmit={handleSubscribe} className="flex gap-3 max-w-sm mx-auto">
-              <Input
-                placeholder={t('news.newsletter.placeholder')}
-                type="email"
-                className="rounded-[6px]"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                disabled={subscribing}
-              />
-              <Button type="submit" className="rounded-[8px]" disabled={subscribing}>
-                {subscribing
-                  ? (language === 'ar' ? 'جاري...' : 'Sending...')
-                  : t('news.newsletter.subscribe')}
-              </Button>
-            </form>
+            <p className="text-muted-foreground text-sm mb-5">
+              {language === 'ar'
+                ? 'للتحديثات والأخبار، تواصل معنا مباشرة عبر البريد الإلكتروني.'
+                : 'For updates and news, contact us directly by email.'}
+            </p>
+            <a href="mailto:info@capitalmed.com.eg?subject=CapitalMed%20News%20Updates">
+              <Button className="rounded-[8px]">info@capitalmed.com.eg</Button>
+            </a>
           </motion.div>
         </section>
       </main>

@@ -49,6 +49,12 @@ const InsurancePage: React.FC = () => {
       <main>
         <section className="page-hero">
           <div className="container mx-auto px-6 relative z-10 text-center">
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-4">
+              <span className="inline-flex items-center gap-1.5 bg-blue-500/90 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                Coming Soon
+              </span>
+            </motion.div>
             <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
               className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3">{t('insurance.hero.label')}</motion.p>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
@@ -92,8 +98,8 @@ const InsurancePage: React.FC = () => {
                 ) : (
                   <div className="p-8 text-center text-muted-foreground">
                     <Search className="w-8 h-8 mx-auto mb-2 opacity-20" />
-                    <p className="text-sm font-medium">No results found</p>
-                    <p className="text-xs text-muted-foreground mt-1">Try searching for AXA, Bupa, Allianz...</p>
+                    <p className="text-sm font-medium">{t('insurance.search.noresults')}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t('insurance.search.try')}</p>
                   </div>
                 )}
               </div>
@@ -129,6 +135,16 @@ const InsurancePage: React.FC = () => {
               </motion.div>
             ))}
           </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-20 bg-primary/5 border border-primary/15 rounded-xl p-8 text-center max-w-3xl mx-auto">
+              <h3 className="text-lg font-bold mb-3">{t('insurance.payment.corporate') || 'Corporate & Insurance Inquiries'}</h3>
+              <p className="text-muted-foreground text-sm mb-4">
+                {t('insurance.payment.corporate.desc') || 'For direct billing and partnership inquiries, please reach out to our dedicated insurance team.'}
+              </p>
+              <a href="mailto:insurance@capitalmed.com.eg" className="inline-flex items-center gap-2 text-primary hover:underline font-medium">
+                <ShieldCheck className="w-4 h-4" />
+                insurance@capitalmed.com.eg
+              </a>
+            </motion.div>
         </section>
       </main>
 

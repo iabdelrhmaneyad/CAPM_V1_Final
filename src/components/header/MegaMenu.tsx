@@ -15,6 +15,8 @@ interface MegaMenuProps {
 const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
   const { t, isRTL } = useLanguage();
 
+  const comingSoon = ['/facilities', '/medical-tourism', '/research', '/insurance', '/development-phases'];
+
   const columns = [
     {
       title: t('nav.services'),
@@ -29,17 +31,14 @@ const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
       title: 'Corporate',
       items: [
         { icon: Handshake, label: t('nav.partnerships'), href: '/partnerships', desc: 'Global collaborations' },
-        { icon: Layers, label: t('nav.developmentPhases'), href: '/development-phases', desc: 'Project milestones' },
         { icon: TrendingUp, label: t('nav.investment'), href: '/investment', desc: 'Investor relations' },
       ],
     },
     {
       title: 'Resources',
       items: [
-        { icon: User, label: t('nav.patientPortal'), href: '/patient-portal', desc: 'Access your health records' },
         { icon: Shield, label: t('nav.insurance'), href: '/insurance', desc: 'Insurance & billing info' },
         { icon: Newspaper, label: t('nav.news'), href: '/news', desc: 'Latest updates & press' },
-        { icon: Briefcase, label: t('nav.careers'), href: '/careers', desc: 'Join our team' },
         { icon: MapPin, label: t('nav.location'), href: '/location', desc: 'Find us & directions' },
         { icon: HelpCircle, label: t('nav.faq'), href: '/faq', desc: 'Frequently asked questions' },
       ],
@@ -87,8 +86,11 @@ const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
                               <item.icon className="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors" />
                             </div>
                             <div className="min-w-0">
-                              <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                              <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors flex items-center gap-2">
                                 {item.label}
+                                {comingSoon.includes(item.href) && (
+                                  <span className="text-[10px] font-bold bg-red-500 text-white px-1.5 py-0.5 rounded-full leading-none">Soon</span>
+                                )}
                               </p>
                               <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">
                                 {item.desc}

@@ -13,11 +13,10 @@ const LaplazaPage: React.FC = () => {
 
     const features = [
         { icon: Stethoscope, titleEn: 'Multi-Specialty Care', titleAr: 'رعاية متعددة التخصصات', titleFr: 'Soins multi-spécialités', descEn: 'Comprehensive medical services across all major specialties under one roof.', descAr: 'خدمات طبية شاملة عبر جميع التخصصات الرئيسية تحت سقف واحد.', descFr: 'Des services médicaux complets dans toutes les grandes spécialités sous un même toit.' },
-        { icon: HeartPulse, titleEn: '24/7 Emergency', titleAr: 'طوارئ على مدار الساعة', titleFr: 'Urgences 24h/24', descEn: 'Round-the-clock emergency department with rapid response teams.', descAr: 'قسم طوارئ يعمل على مدار الساعة مع فرق استجابة سريعة.', descFr: 'Service d\'urgence permanent avec des équipes de réponse rapide.' },
-        { icon: Users, titleEn: 'Expert Medical Team', titleAr: 'فريق طبي متميز', titleFr: 'Équipe médicale experte', descEn: 'Board-certified physicians and internationally trained specialists.', descAr: 'أطباء معتمدون ومتخصصون مدربون دولياً.', descFr: 'Médecins certifiés et spécialistes formés à l\'international.' },
-        { icon: Shield, titleEn: 'Insurance Partners', titleAr: 'شركاء التأمين', titleFr: 'Partenaires assurance', descEn: 'Accepted by major local and international insurance providers.', descAr: 'مقبول من قبل شركات التأمين المحلية والدولية الكبرى.', descFr: 'Accepté par les principaux assureurs locaux et internationaux.' },
-        { icon: Bed, titleEn: 'Premium Facilities', titleAr: 'مرافق متميزة', titleFr: 'Installations premium', descEn: 'State-of-the-art medical equipment and comfortable patient suites.', descAr: 'أحدث المعدات الطبية وأجنحة مريحة للمرضى.', descFr: 'Équipements médicaux de pointe et suites patient confortables.' },
-        { icon: Clock, titleEn: 'Outpatient Clinics', titleAr: 'العيادات الخارجية', titleFr: 'Consultations externes', descEn: 'Convenient outpatient services with minimal wait times.', descAr: 'خدمات العيادات الخارجية مع أوقات انتظار قصيرة.', descFr: 'Services ambulatoires avec des temps d\'attente minimaux.' },
+        { icon: Bed, titleEn: 'Inpatient & ICU', titleAr: 'رعاية داخلية و ICU', titleFr: 'Hospitalisation & Réanimation', descEn: '250 beds, including 55 ICU and 15 emergency beds.', descAr: '٢٥٠ سريراً تشمل ٥٥ عناية مركزة و ١٥ سرير طوارئ.', descFr: '250 lits, dont 55 USI et 15 lits d\'urgence.' },
+        { icon: Clock, titleEn: 'Outpatient Clinics', titleAr: 'العيادات الخارجية', titleFr: 'Cliniques externes', descEn: '36 state-of-the-art outpatient clinics providing specialized medical care.', descAr: '٣٦ عيادة خارجية متطورة تقدم رعاية طبية متخصصة.', descFr: '36 cliniques externes de pointe offrant des soins médicaux spécialisés.' },
+        { icon: HeartPulse, titleEn: 'Advanced Surgery', titleAr: 'جراحة متقدمة', titleFr: 'Chirurgie avancée', descEn: '5 fully equipped operating rooms for complex surgical procedures.', descAr: '٥ غرف عمليات مجهزة بالكامل للإجراءات الجراحية المعقدة.', descFr: '5 salles d\'opération entièrement équipées pour des procédures chirurgicales complexes.' },
+        { icon: Shield, titleEn: 'Diagnostics & Support', titleAr: 'التشخيص والدعم', titleFr: 'Diagnostics et support', descEn: 'Comprehensive diagnostics, imaging center, and 24/7 pharmacy services.', descAr: 'تشخيص شامل، مركز تصوير، وخدمات صيدلية على مدار الساعة.', descFr: 'Diagnostics complets, centre d\'imagerie et services de pharmacie 24h/24.' },
     ];
 
     const getLocalized = (en: string, ar: string, fr: string) => {
@@ -31,18 +30,18 @@ const LaplazaPage: React.FC = () => {
                 <div className="container mx-auto px-6 relative z-10 text-center">
                     <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
                         className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3">
-                        {t('laPlaza.tagline')}
+                        Phase 1 — Launching Q4 2025
                     </motion.p>
                     <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
                         className="font-brand text-4xl md:text-5xl font-bold text-white mb-4">
-                        {t('laPlaza.badge')}
+                        La Plaza Hospital
                     </motion.h1>
                     <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}
                         className="text-lg text-white/90 max-w-2xl mx-auto">
                         {getLocalized(
-                            'A CAPITALMED hospital delivering world-class healthcare with compassion and excellence.',
-                            'مستشفى تابع لكابيتال ميد يقدم رعاية صحية عالمية المستوى بتعاطف وتميز.',
-                            'Un hôpital CAPITALMED offrant des soins de santé de classe mondiale avec compassion et excellence.'
+                            'Phase One of CapitalMed — an advanced outpatient and emergency care facility integrated with Badr University\'s Faculty of Medicine.',
+                            'المرحلة الأولى من كابيتال ميد — منشأة متقدمة للعيادات الخارجية والطوارئ متكاملة مع كلية الطب بجامعة بدر.',
+                            'Phase Un de CapitalMed — une installation avancée de soins ambulatoires et d\'urgence intégrée à la Faculté de Médecine de l\'Université de Badr.'
                         )}
                     </motion.p>
                 </div>
@@ -57,18 +56,17 @@ const LaplazaPage: React.FC = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                         >
-                            {/* La Plaza Brand Mark removed — logo is in navbar */}
                             <p className="section-label">
-                                {getLocalized('CAPITALMED Hospital', 'مستشفى كابيتال ميد', 'Hôpital CAPITALMED')}
+                                {getLocalized('Phase One: La Plaza & University Hospital Complex', 'المرحلة الأولى: مجمع لابلازا والمستشفى الجامعي', 'Phase Un : La Plaza & Complexe Hospitalier Universitaire')}
                             </p>
                             <h2 className="section-title mb-5">
-                                {getLocalized('Welcome to Laplaza Hospital', 'مرحباً بكم في مستشفى لابلازا', 'Bienvenue à l\'Hôpital Laplaza')}
+                                {getLocalized('The Foundation of an Integrated Healthcare Ecosystem', 'أساس نظام رعاية صحية متكامل', "Le fondement d'un écosystème de santé intégré")}
                             </h2>
                             <p className="text-muted-foreground text-lg leading-relaxed">
                                 {getLocalized(
-                                    'Laplaza Hospital is CAPITALMED\'s flagship community hospital, designed to provide accessible, high-quality healthcare to the residents of Badr City and the surrounding areas. With a focus on patient-centered care, our hospital combines modern medical technology with a warm, welcoming environment. From routine check-ups to complex procedures, our dedicated team of healthcare professionals is committed to your well-being at every step.',
-                                    'مستشفى لابلازا هو المستشفى المجتمعي الرئيسي لكابيتال ميد، مصمم لتقديم رعاية صحية عالية الجودة وبأسعار معقولة لسكان مدينة بدر والمناطق المحيطة. مع التركيز على الرعاية المتمحورة حول المريض، يجمع مستشفانا بين التكنولوجيا الطبية الحديثة وبيئة دافئة ومرحبة. من الفحوصات الروتينية إلى الإجراءات المعقدة، فريقنا المتفاني من المتخصصين في الرعاية الصحية ملتزم برفاهيتكم في كل خطوة.',
-                                    'L\'Hôpital Laplaza est l\'hôpital communautaire phare de CAPITALMED, conçu pour fournir des soins de santé accessibles et de haute qualité aux résidents de Badr City et des environs. Axé sur des soins centrés sur le patient, notre hôpital allie technologie médicale moderne et environnement chaleureux et accueillant. Des bilans de routine aux procédures complexes, notre équipe dévouée de professionnels de santé s\'engage pour votre bien-être à chaque étape.'
+                                    "CapitalMed's first phase lays the foundation for its integrated healthcare ecosystem. This stage focuses on delivering immediate, high-quality care through advanced clinical infrastructure, while activating the city's academic and operational core. Phase One includes both La Plaza — a state-of-the-art outpatient and emergency care facility — and the University Hospital Complex, designed to meet global medical and educational standards. Together, they represent the first step in bringing CapitalMed's vision to life.",
+                                    'تضع المرحلة الأولى من كابيتال ميد الأساس لنظام رعاية صحية متكامل. تشتمل على لابلازا — منشأة متطورة للعيادات الخارجية والطوارئ — ومجمع المستشفى الجامعي، مصممان وفق المعايير العالمية الطبية والتعليمية.',
+                                    "La première phase de CapitalMed pose les bases de son écosystème de santé intégré. Elle comprend La Plaza — une installation ambulatoire et d'urgence de pointe — et le Complexe Hospitalier Universitaire, conçu pour répondre aux normes médicales et éducatives mondiales."
                                 )}
                             </p>
                         </motion.div>
@@ -80,12 +78,14 @@ const LaplazaPage: React.FC = () => {
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true }}
-                        className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-16">
                         {[
-                            { value: '200+', labelEn: 'Hospital Beds', labelAr: 'سرير', labelFr: 'Lits d\'hôpital' },
-                            { value: '50+', labelEn: 'Specialists', labelAr: 'أخصائي', labelFr: 'Spécialistes' },
-                            { value: '24/7', labelEn: 'Emergency Care', labelAr: 'رعاية طوارئ', labelFr: 'Urgences' },
-                            { value: '15+', labelEn: 'Departments', labelAr: 'قسم', labelFr: 'Départements' },
+                            { value: '250', labelEn: 'Hospital Beds', labelAr: 'سرير', labelFr: 'Lits d\'hôpital' },
+                            { value: '55', labelEn: 'ICU Beds', labelAr: 'سرير عناية مركزة', labelFr: 'Lits USI' },
+                            { value: '15', labelEn: 'Emergency Beds', labelAr: 'سرير طوارئ', labelFr: 'Lits urgences' },
+                            { value: '5', labelEn: 'Operating Rooms', labelAr: 'غرفة عمليات', labelFr: 'Salles d\'opération' },
+                            { value: '36', labelEn: 'Outpatient Clinics', labelAr: 'عيادة خارجية', labelFr: 'Cliniques externes' },
+                            { value: '4,000', labelEn: 'Built-up Area (m²)', labelAr: 'المساحة المبنية (م٢)', labelFr: 'Surface construite (m²)' },
                         ].map((stat, i) => (
                             <motion.div
                                 key={i}
@@ -172,11 +172,11 @@ const LaplazaPage: React.FC = () => {
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <Phone className="w-5 h-5 text-primary flex-shrink-0" />
-                                            <span dir="ltr">16999</span>
+                                            <span dir="ltr">+20 100 478 8999</span>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <Clock className="w-5 h-5 text-primary flex-shrink-0" />
-                                            <span>{getLocalized('24/7 Emergency Services', 'خدمات الطوارئ على مدار الساعة', 'Urgences 24h/24')}</span>
+                                            <span>{getLocalized('Open Daily 8AM–10PM', 'مفتوح يومياً ٨ص–١٠م', 'Ouvert tous les jours 8h–22h')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -191,11 +191,7 @@ const LaplazaPage: React.FC = () => {
                                             {t('contact.title')}
                                         </Button>
                                     </Link>
-                                    <Link to="/patient-portal">
-                                        <Button variant="outline" className="w-full">
-                                            {t('nav.patientPortal')}
-                                        </Button>
-                                    </Link>
+
                                 </div>
                             </div>
                         </motion.div>

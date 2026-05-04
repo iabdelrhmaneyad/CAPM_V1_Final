@@ -38,6 +38,12 @@ const FacilitiesPage: React.FC = () => {
       <main>
         <section className="page-hero">
           <div className="container mx-auto px-6 relative z-10 text-center">
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-4">
+              <span className="inline-flex items-center gap-1.5 bg-blue-500/90 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                Coming Soon
+              </span>
+            </motion.div>
             <motion.p initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
               className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3">{t('facilities.hero.label')}</motion.p>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}

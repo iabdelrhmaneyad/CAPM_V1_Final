@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Target, Eye, Heart, Award, Users, Building2, Stethoscope, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import hospitalPhase1 from '@/assets/campus-aerial-day2.jpeg';
+import chairmanImg from '@/assets/chairman-portrait.png';
 
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
@@ -19,9 +20,9 @@ const AboutPage: React.FC = () => {
 
   const milestones = [
     { year: '2021', key: 'about.milestone.1' },
-    { year: '2022', key: 'about.milestone.2' },
-    { year: '2023', key: 'about.milestone.3' },
-    { year: '2025', key: 'about.milestone.4' },
+    { year: '2023', key: 'about.milestone.2' },
+    { year: '2024–2025', key: 'about.milestone.3' },
+    { year: '2026', key: 'about.milestone.4' },
   ];
 
   return (
@@ -129,24 +130,36 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-20">
+
+
+      {/* Leadership */}
+      <section className="py-20 bg-muted/50">
         <div className="container mx-auto px-6">
-          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { icon: Building2, value: '577,000', label: t('about.stat.area') },
-              { icon: Stethoscope, value: '15,000+', label: t('about.stat.providers') },
-              { icon: Users, value: '500,000+', label: t('about.stat.patients') },
-              { icon: Award, value: '100+', label: t('about.stat.specialties') },
-            ].map((stat) => (
-              <motion.div key={stat.label} variants={fadeUp} className="text-center">
-                <stat.icon className="w-6 h-6 text-primary mx-auto mb-3" />
-                <div className="text-2xl font-bold text-primary mb-1">{stat.value}</div>
-                <div className="text-muted-foreground text-sm">{stat.label}</div>
-              </motion.div>
-            ))}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+            <h2 className="section-title">{t('about.leadership.title')}</h2>
+            <p className="section-subtitle">{t('about.leadership.subtitle')}</p>
           </motion.div>
+          <div className="flex justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              className="premium-card p-8 flex flex-col sm:flex-row items-center gap-8 max-w-2xl w-full"
+            >
+              <div className="flex-shrink-0">
+                <img
+                  src={chairmanImg}
+                  alt="Dr. Hassan El Kalla"
+                  className="w-40 h-40 rounded-full object-cover object-top border-4 border-accent shadow-lg"
+                />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold mb-1">{t('about.leadership.chairman.name')}</h3>
+                <p className="text-accent font-semibold text-sm mb-4">{t('about.leadership.chairman.title')}</p>
+                <p className="text-muted-foreground leading-relaxed text-sm">
+                  {t('about.leadership.chairman.quote')}
+                </p>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -156,3 +169,4 @@ const AboutPage: React.FC = () => {
 };
 
 export default AboutPage;
+

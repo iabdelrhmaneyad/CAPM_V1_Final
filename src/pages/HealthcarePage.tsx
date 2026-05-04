@@ -144,16 +144,20 @@ const HealthcarePage: React.FC = () => {
             <p className="text-muted-foreground mb-10 max-w-2xl mx-auto text-sm">
               {isAr ? 'مدينة صحية ذكية متكاملة تخدم أكثر من 5 ملايين عميل سنوياً' : 'A smart fully-fledged Healthcare City serving 5M+ clients annually'}
             </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
+                { n: '140+', l: isAr ? 'فدان' : 'Acres' },
                 { n: '4,000+', l: isAr ? 'سرير' : 'Beds' },
                 { n: '700', l: isAr ? 'عناية مركزة' : 'ICUs' },
                 { n: '70', l: isAr ? 'غرفة عمليات' : 'ORs' },
-                { n: '15,000+', l: isAr ? 'مقدم رعاية' : 'Providers' },
+                { n: '20M+', l: isAr ? 'نطاق الخدمة' : 'Catchment' },
+                { n: '19', l: isAr ? 'معهد متخصص' : 'Specialized Institutes' },
+                { n: '70%', l: isAr ? 'مساحات خضراء' : 'Green Space' },
+                { n: '15,000+', l: isAr ? 'مقدم رعاية' : 'Healthcare Professionals' },
               ].map((s, i) => (
                 <div key={i} className="bg-primary/5 border border-primary/15 rounded-xl p-5 text-center">
                   <p className="text-2xl font-bold text-primary">{s.n}</p>
-                  <p className="text-xs text-muted-foreground">{s.l}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{s.l}</p>
                 </div>
               ))}
             </div>
@@ -161,133 +165,7 @@ const HealthcarePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Research Charts Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <p className="section-label">{isAr ? 'بحث تسويقي' : 'Marketing Research'}</p>
-            <h2 className="section-title">{isAr ? 'بيانات وأبحاث السوق' : 'Market Research & Data'}</h2>
-            <p className="section-subtitle">
-              {isAr
-                ? 'تم إجراء 250 مقابلة معمقة مع العملاء والأطباء والممرضين من قطاعات مختلفة في القاهرة الكبرى'
-                : '250 in-depth interviews with customers, doctors, and nurses across Greater Cairo sectors (A, B, C1)'}
-            </p>
-          </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-10 mb-20">
-            {/* GDP Chart */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6">
-              <h3 className="font-semibold mb-1">{isAr ? 'الإنفاق الصحي كنسبة من الناتج المحلي' : 'Healthcare Spending (% of GDP)'}</h3>
-              <p className="text-xs text-muted-foreground mb-4">{isAr ? 'مقارنة بين الدول' : 'Country Comparison'}</p>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={gdpData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(200 10% 85%)" />
-                  <XAxis dataKey="country" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Bar dataKey="spending" fill="hsl(193, 100%, 45%)" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </motion.div>
-
-            {/* Hospital Parameters */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6">
-              <h3 className="font-semibold mb-1">{isAr ? 'معايير اختيار المستشفى' : 'Hospital Choice Parameters'}</h3>
-              <p className="text-xs text-muted-foreground mb-4">{isAr ? 'ما يبحث عنه المرضى' : 'What patients look for'}</p>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={hospitalParams} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(200 10% 85%)" />
-                  <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
-                  <YAxis dataKey="param" type="category" width={100} tick={{ fontSize: 10 }} />
-                  <Tooltip />
-                  <Bar dataKey="score" fill="hsl(160, 60%, 40%)" radius={[0, 4, 4, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </motion.div>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-10 mb-20">
-            {/* Overseas Treatment */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6">
-              <h3 className="font-semibold mb-1">{isAr ? 'الرغبة في العلاج بالخارج' : 'Overseas Treatment Interest'}</h3>
-              <p className="text-xs text-muted-foreground mb-4">{isAr ? '80% لا يرغبون بالسفر للعلاج' : '80% no longer interested in overseas treatment'}</p>
-              <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                  <Pie data={overseasData} cx="50%" cy="50%" outerRadius={90} innerRadius={45} dataKey="value" labelLine={false}>
-                    {overseasData.map((_, i) => <Cell key={i} fill={COLORS[i]} />)}
-                  </Pie>
-                  <Tooltip />
-                  <Legend wrapperStyle={{ direction: isAr ? 'rtl' : 'ltr' }} />
-                </PieChart>
-              </ResponsiveContainer>
-            </motion.div>
-
-            {/* CAPITALMED Reception */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6">
-              <h3 className="font-semibold mb-1">{isAr ? 'استقبال مفهوم كابيتال ميد' : 'CAPITALMED Concept Reception'}</h3>
-              <p className="text-xs text-muted-foreground mb-4">{isAr ? 'ردود فعل إيجابية من الأغلبية' : 'Well received among majority of respondents'}</p>
-              <ResponsiveContainer width="100%" height={300}>
-                <PieChart>
-                  <Pie data={receptionData} cx="50%" cy="50%" outerRadius={90} innerRadius={45} dataKey="value" labelLine={false}>
-                    {receptionData.map((_, i) => <Cell key={i} fill={COLORS[i + 3]} />)}
-                  </Pie>
-                  <Tooltip />
-                  <Legend wrapperStyle={{ direction: isAr ? 'rtl' : 'ltr' }} />
-                </PieChart>
-              </ResponsiveContainer>
-            </motion.div>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-10 mb-20">
-            {/* Healthcare Problems */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6">
-              <h3 className="font-semibold mb-1">{isAr ? 'مشاكل القطاع الصحي' : 'Healthcare Sector Problems'}</h3>
-              <p className="text-xs text-muted-foreground mb-4">{isAr ? 'حسب آراء المرضى' : 'According to patient feedback'}</p>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={problemsData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(200 10% 85%)" />
-                  <XAxis dataKey="problem" tick={{ fontSize: 9 }} height={60} />
-                  <YAxis tick={{ fontSize: 11 }} domain={[0, 100]} />
-                  <Tooltip />
-                  <Bar dataKey="severity" fill="hsl(350, 65%, 50%)" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </motion.div>
-
-            {/* Most Renowned Hospitals */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6">
-              <h3 className="font-semibold mb-1">{isAr ? 'أشهر المستشفيات الخاصة' : 'Most Renowned Private Hospitals'}</h3>
-              <p className="text-xs text-muted-foreground mb-4">{isAr ? 'أعلى 6 مستشفيات' : 'Top 6 hospitals by recognition'}</p>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={renownedData} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(200 10% 85%)" />
-                  <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} />
-                  <YAxis dataKey="hospital" type="category" width={110} tick={{ fontSize: 10 }} />
-                  <Tooltip />
-                  <Bar dataKey="score" fill="hsl(199, 85%, 50%)" radius={[0, 4, 4, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </motion.div>
-          </div>
-
-          {/* Radar Chart */}
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="premium-card p-6 max-w-2xl mx-auto">
-            <h3 className="font-semibold mb-1 text-center">{isAr ? 'كابيتال ميد مقابل المعايير الحالية' : 'CAPITALMED vs Current Standards'}</h3>
-            <p className="text-xs text-muted-foreground mb-4 text-center">{isAr ? 'مقارنة جودة الخدمات' : 'Healthcare Quality Comparison'}</p>
-            <ResponsiveContainer width="100%" height={350}>
-              <RadarChart data={qualityRadar}>
-                <PolarGrid />
-                <PolarAngleAxis dataKey="metric" tick={{ fontSize: 10 }} />
-                <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 10 }} />
-                <Radar name={isAr ? 'المعيار الحالي' : 'Current Standard'} dataKey="current" stroke="hsl(350, 65%, 50%)" fill="hsl(350, 65%, 50%)" fillOpacity={0.2} />
-                <Radar name="CAPITALMED" dataKey="capitalmed" stroke="hsl(193, 100%, 45%)" fill="hsl(193, 100%, 45%)" fillOpacity={0.3} />
-                <Legend wrapperStyle={{ direction: isAr ? 'rtl' : 'ltr' }} />
-                <Tooltip />
-              </RadarChart>
-            </ResponsiveContainer>
-          </motion.div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="py-20">

@@ -31,7 +31,6 @@ const ServicesPage: React.FC = () => {
     { icon: Activity, name: 'Rehab & Wellness Institute', nameAr: 'معهد التأهيل والعافية' },
     { icon: Monitor, name: 'Virtual Hospital', nameAr: 'المستشفى الافتراضي' },
     { icon: Compass, name: 'Simulation Center', nameAr: 'مركز المحاكاة' },
-    { icon: Shield, name: 'Emergency and Trauma Institute', nameAr: 'معهد الطوارئ والحوادث' },
     { icon: Bone, name: 'Ortho & Musculoskeletal Institute', nameAr: 'معهد العظام والجهاز الحركي' },
     { icon: Brain, name: 'Neuro and Spine Institute', nameAr: 'معهد الأعصاب والعمود الفقري' },
     { icon: Heart, name: 'Cardiovascular & Pulmonary Institute', nameAr: 'معهد القلب والرئة' },
@@ -93,7 +92,7 @@ const ServicesPage: React.FC = () => {
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <p className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-2">CAPITALMED Services Mix</p>
+              <p className="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-2">{t('services.mix.title')}</p>
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">26 {isRTL ? 'خدمة ومرفق' : 'Services & Facilities'}</h2>
             </div>
             <div className="flex gap-2">
@@ -137,40 +136,7 @@ const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Emergency - Dark neutral background with red accents */}
-      <section className="py-20 bg-red-50/50">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center">
-                  <AlertTriangle className="w-6 h-6 text-destructive" />
-                </div>
-                <div className="h-px flex-1 bg-destructive/20" />
-              </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">{t('services.emergency.title')}</h2>
-              <p className="text-gray-600 mb-6">{t('services.emergency.desc')}</p>
-              <ul className="space-y-2 mb-8">
-                {['24/7', 'trauma', 'ambulance', 'rapid'].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-gray-800 text-sm">
-                    <div className="w-1.5 h-1.5 bg-destructive rounded-full" />
-                    {t(`services.emergency.${item}`)}
-                  </li>
-                ))}
-              </ul>
-              <a href="tel:19999" style={{ textDecoration: 'none' }}>
-                <Button size="lg" className="bg-destructive hover:bg-destructive/90 text-white rounded-[8px]">
-                  {t('services.emergency.call')}
-                </Button>
-              </a>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
-              className="aspect-video rounded-xl overflow-hidden bg-muted/30 border border-border">
-              <img src={heroImage2} alt="Emergency" className="w-full h-full object-cover" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
+
 
       {/* CTA */}
       <section className="py-20">

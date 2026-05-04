@@ -14,7 +14,7 @@ interface Message {
 }
 
 const Chatbot: React.FC = () => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -36,8 +36,8 @@ const Chatbot: React.FC = () => {
       ar: "يسعدني مساعدتك في حجز موعد! يمكنك الاتصال بنا مباشرة أو زيارة صفحة الأطباء للحجز عبر الإنترنت.",
       action: (
         <div className="flex flex-col gap-2 mt-2">
-          <Link to="/doctors"><Button size="sm" className="w-full text-xs h-8"><Calendar className="w-3 h-3 mr-2" /> Book Online</Button></Link>
-          <a href="tel:+20212345678"><Button size="sm" variant="outline" className="w-full text-xs h-8"><Phone className="w-3 h-3 mr-2" /> Call 19999</Button></a>
+          <Link to="/doctors"><Button size="sm" className="w-full text-xs h-8"><Calendar className="w-3 h-3 mr-2" /> {language === 'ar' ? 'حجز عبر الإنترنت' : 'Book Online'}</Button></Link>
+          <a href={`tel:${t('contact.phone').replace(/\s/g, '')}`}><Button size="sm" variant="outline" className="w-full text-xs h-8"><Phone className="w-3 h-3 mr-2" /> <span dir="ltr">{t('contact.phone')}</span></Button></a>
         </div>
       ),
       nextReplies: isAr ? ['ساعات الزيارة', 'عن المستشفى'] : ['Visiting Hours', 'About Hospital']
@@ -63,15 +63,15 @@ const Chatbot: React.FC = () => {
       nextReplies: isAr ? ['حجز موعد', 'ساعات العمل'] : ['Book Appointment', 'Working Hours']
     },
     visiting: {
-      en: "General visiting hours: Sunday–Thursday 9AM–9PM, Friday–Saturday 10AM–6PM. ICU visits are limited to specific times. Emergency services are 24/7.",
+      en: "General visiting hours: Sunday–Thursday 9AM–9PM, Friday–Saturday 10AM–6PM. ICU visits are limited to specific times. CapitalMed is opening in 2026.",
       ar: "ساعات الزيارة العامة: الأحد–الخميس ٩ صباحاً–٩ مساءً، الجمعة–السبت ١٠ صباحاً–٦ مساءً. زيارات العناية المركزة محدودة بأوقات معينة. خدمات الطوارئ ٢٤/٧.",
     },
     emergency: {
-      en: "🚨 For emergencies, call 19999 immediately or come to our Emergency Department (Ground Floor, Building 1). We operate 24/7 with Level I Trauma Center capabilities.",
-      ar: "🚨 للطوارئ، اتصل بـ 19999 فوراً أو توجه إلى قسم الطوارئ (الطابق الأرضي، المبنى ١). نعمل على مدار الساعة مع إمكانيات مركز إصابات المستوى الأول.",
+      en: "For urgent medical assistance, please call +20 100 478 8999 or visit our Contact page. Our team is available daily.",
+      ar: "للمساعدة الطبية العاجلة، يرجى الاتصال بـ +20 100 478 8999 أو زيارة صفحة التواصل.",
       action: (
         <div className="mt-2">
-          <a href="tel:19999"><Button size="sm" variant="destructive" className="w-full text-xs h-8 font-bold"><Phone className="w-3 h-3 mr-2" /> Dial 19999 Now</Button></a>
+          <a href={`tel:${t('contact.phone').replace(/\s/g, '')}`}><Button size="sm" variant="outline" className="w-full text-xs h-8 font-bold"><Phone className="w-3 h-3 mr-2" /> <span dir="ltr">{t('contact.phone')}</span></Button></a>
         </div>
       )
     },

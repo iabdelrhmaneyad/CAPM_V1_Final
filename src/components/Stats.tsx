@@ -2,26 +2,28 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useCMS } from '@/contexts/CMSContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Activity, BedDouble, Stethoscope, Users, Siren, Building2 } from 'lucide-react';
+import { Activity, BedDouble, Stethoscope, Users, Siren, Building2, Maximize } from 'lucide-react';
 
 interface StatItem {
   value: number;
   suffix?: string;
+  prefix?: string;
   labelKey: string;
+  desc?: string;
   icon: React.ElementType;
 }
 
 const statsData: StatItem[] = [
-  { value: 5000000, suffix: '+', labelKey: 'stats.patients', icon: Activity },
-  { value: 4000, suffix: '+', labelKey: 'stats.beds', icon: BedDouble },
+  { value: 140, suffix: '+', labelKey: 'stats.area', desc: 'stats.area.desc', icon: Maximize },
+  { value: 20000000, suffix: '', prefix: '+', labelKey: 'stats.patients', desc: 'stats.patients.reach', icon: Activity },
+  { value: 4000, suffix: '+', labelKey: 'stats.beds', desc: 'stats.beds.desc', icon: BedDouble },
   { value: 700, suffix: '', labelKey: 'stats.icu', icon: Siren },
-  { value: 70, suffix: '', labelKey: 'stats.operating', icon: Building2 },
   { value: 15000, suffix: '+', labelKey: 'stats.providers', icon: Users },
   { value: 100, suffix: '', labelKey: 'stats.specialties', icon: Stethoscope },
 ];
 
-const AnimatedCounter: React.FC<{ value: number; suffix?: string; duration?: number }> = ({
-  value, suffix = '', duration = 2,
+const AnimatedCounter: React.FC<{ value: number; suffix?: string; prefix?: string; duration?: number }> = ({
+  value, suffix = '', prefix = '', duration = 2,
 }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
@@ -40,12 +42,15 @@ const AnimatedCounter: React.FC<{ value: number; suffix?: string; duration?: num
   }, [isInView, value, duration]);
 
   const formatNumber = (num: number): string => {
-    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+    if (num >= 1000000) {
+      const m = num / 1000000;
+      return (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + 'M';
+    }
     if (num >= 1000) return (num / 1000).toFixed(num >= 10000 ? 0 : 1) + 'K';
     return num.toLocaleString();
   };
 
-  return <span ref={ref}>{formatNumber(count)}{suffix}</span>;
+  return <span ref={ref}>{prefix}{formatNumber(count)}{suffix}</span>;
 };
 
 const Stats: React.FC = () => {
@@ -90,13 +95,20 @@ const Stats: React.FC = () => {
                 </div>
                 <div className="text-3xl md:text-4xl font-bold text-primary mb-1">
                   <AnimatedCounter
-                    value={getStatValue(stat.labelKey.split('.')[1], stat.value)}
+                    value={stat.value}
                     suffix={stat.suffix}
+                    prefix={stat.prefix}
                   />
                 </div>
-                <span className="text-muted-foreground text-xs uppercase tracking-wider font-medium">
-                  {t(stat.labelKey)}
-                </span>
+                {stat.desc ? (
+                  <span className="text-muted-foreground text-xs leading-snug font-medium block">
+                    {t(stat.desc)}
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground text-xs uppercase tracking-wider font-medium">
+                    {t(stat.labelKey)}
+                  </span>
+                )}
                 {isEditMode && <span className="text-xs text-accent mt-1 block">[Editable]</span>}
               </motion.div>
             );

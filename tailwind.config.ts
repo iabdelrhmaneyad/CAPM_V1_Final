@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Montserrat', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
-        arabic: ['"Noto Sans Arabic"', 'Montserrat', 'sans-serif'],
-        brand: ['"Modern KING"', 'Montserrat', '"Noto Sans Arabic"', 'sans-serif'],
+        sans: ['"Open Sans"', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+        arabic: ['"Noto Sans Arabic"', '"Open Sans"', 'sans-serif'],
+        brand: ['Poppins', '"Noto Sans Arabic"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

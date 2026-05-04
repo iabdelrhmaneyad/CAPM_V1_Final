@@ -17,7 +17,7 @@ const LocationPage: React.FC = () => {
     { icon: Train, title: t('location.transport.metro'), desc: t('location.transport.metro.desc') },
     { icon: Bus, title: t('location.transport.bus'), desc: t('location.transport.bus.desc') },
   ];
-  const landmarks = language === 'ar' ? [{ distance: '٣٥ كم', name: 'مطار القاهرة الدولي' }, { distance: '٤٥ كم', name: 'وسط القاهرة' }, { distance: '٦٠ كم', name: 'أهرامات الجيزة' }, { distance: '٢٥ كم', name: 'العاصمة الإدارية' }, { distance: '٢ كم', name: 'جامعة بدر' }, { distance: '٥ كم', name: 'طريق القاهرة-السويس' }] : [{ distance: '35 km', name: 'Cairo International Airport' }, { distance: '45 km', name: 'Downtown Cairo' }, { distance: '60 km', name: 'Giza Pyramids' }, { distance: '25 km', name: 'New Administrative Capital' }, { distance: '2 km', name: 'Badr University' }, { distance: '5 km', name: 'Cairo-Suez Highway' }];
+  const landmarks = language === 'ar' ? [{ distance: '٣٠ دق', name: 'مطار القاهرة الدولي' }, { distance: '٤٥ كم', name: 'وسط القاهرة' }, { distance: '٦٠ كم', name: 'أهرامات الجيزة' }, { distance: '٢٥ كم', name: 'العاصمة الإدارية الجديدة' }, { distance: '٢ كم', name: 'جامعة بدر' }, { distance: '٠ كم', name: 'طريق ٥٠ (القاهرة-السويس)' }] : [{ distance: '30 min', name: 'Cairo International Airport' }, { distance: '45 km', name: 'Downtown Cairo' }, { distance: '60 km', name: 'Giza Pyramids' }, { distance: '25 km', name: 'New Administrative Capital' }, { distance: '2 km', name: 'Badr University' }, { distance: 'On-site', name: 'Route 50 (Cairo-Suez Road)' }];
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen bg-background">
@@ -33,7 +33,7 @@ const LocationPage: React.FC = () => {
               className="text-lg text-white/90 max-w-2xl mx-auto mb-8">{t('location.hero.subtitle')}</motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
               className="flex justify-center gap-8 flex-wrap">
-              {[{ value: '45KM', label: t('location.stats.airport') }, { value: '144', label: t('location.stats.acres') }, { value: '3', label: t('location.stats.continents') }].map((s, i) => (
+              {[{ value: '30 min', label: t('location.stats.airport') }, { value: '140', label: t('location.stats.acres') }, { value: '3', label: t('location.stats.continents') }].map((s, i) => (
                 <div key={i} className="text-center"><p className="text-2xl font-bold text-white">{s.value}</p><p className="text-xs text-white/80">{s.label}</p></div>
               ))}
             </motion.div>
@@ -61,7 +61,7 @@ const LocationPage: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <h3 className="text-lg font-bold text-foreground">{t('misc.capitalMedCity')}</h3>
-                <p className="text-sm text-muted-foreground mt-1">Badr City, Cairo Governorate, Egypt</p>
+                <p className="text-sm text-muted-foreground mt-1">{t('location.address.details')}</p>
                 <p className="text-xs text-muted-foreground mt-1">4Q43+XG9, طريق, Badr, Cairo Governorate 4956010</p>
               </div>
             </div>
@@ -74,8 +74,8 @@ const LocationPage: React.FC = () => {
             <motion.div initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="premium-card p-6">
               <h3 className="font-semibold text-sm mb-3">{t('location.contact.title')}</h3>
               <div className="space-y-2 text-xs text-muted-foreground">
-                <p className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /><strong>{t('location.contact.hotline')}</strong> 19999</p>
-                <p className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /><strong>{t('location.contact.international')}</strong> +20 (02) 2123 4567</p>
+                <p className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /><strong>{t('location.contact.hotline')}</strong> +20 100 478 8999</p>
+                <p className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /><strong>{t('location.contact.international')}</strong> +20 100 478 8999</p>
                 <p className="flex items-center gap-2"><Mail className="w-3.5 h-3.5" />info@capitalmed.com.eg</p>
               </div>
             </motion.div>

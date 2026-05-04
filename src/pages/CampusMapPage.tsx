@@ -422,7 +422,7 @@ const InfoPanel: React.FC<{ building: BuildingData; onClose: () => void; onNavig
         {/* Contact */}
         <div className="space-y-2">
           <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{t('map.contact')}</p>
-          <div className="flex items-center gap-2 text-xs"><Phone className="w-3.5 h-3.5 text-muted-foreground" /><span>{building.phone}</span></div>
+          <div className="flex items-center gap-2 text-xs"><Phone className="w-3.5 h-3.5 text-muted-foreground" /><span dir="ltr">{building.phone}</span></div>
           <div className="flex items-center gap-2 text-xs"><Clock className="w-3.5 h-3.5 text-muted-foreground" /><span>{building.hours}</span></div>
         </div>
         {/* Services */}

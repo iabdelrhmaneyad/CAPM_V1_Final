@@ -14,16 +14,12 @@ const FAQPage: React.FC = () => {
   const { t, language } = useLanguage();
   const [search, setSearch] = useState('');
   const faqs = language === 'ar' ? [
-    { q: 'أين يقع قسم الطوارئ؟', a: 'يقع في الطابق الأرضي من المبنى ١ مع وصول مباشر لسيارات الإسعاف.' },
-    { q: 'ما هي ساعات عمل العيادات الخارجية؟', a: 'الأحد إلى الخميس ٨ صباحاً - ٨ مساءً، السبت ٩ صباحاً - ٣ عصراً.' },
     { q: 'هل أحتاج موعد للتصوير التشخيصي؟', a: 'الأشعة السينية بدون موعد. الأشعة المقطعية والرنين تتطلب حجز.' },
     { q: 'كيف أصل إلى المواقف؟', a: 'من المدخل الرئيسي. B1 للمرضى، B2 للموظفين. خدمة صف السيارات متوفرة.' },
     { q: 'ما الخدمات في طابق الحديقة؟', a: 'كافتيريا ومتجر هدايا وغرف صلاة وصالات زوار وحديقة الشفاء.' },
     { q: 'هل هناك نقل بين المباني؟', a: 'عربات كهربائية مجانية كل ١٠ دقائق.' },
     { q: 'ما شبكات التأمين المقبولة؟', a: 'أكثر من ٥٠ مزود بما في ذلك أكسا وبوبا وأليانز وميتلايف.' },
   ] : [
-    { q: 'Where is the Emergency Department?', a: 'Ground floor of Building 1 with direct ambulance access.' },
-    { q: 'What are outpatient clinic hours?', a: 'Sunday–Thursday 8AM–8PM, Saturday 9AM–3PM.' },
     { q: 'Do I need an appointment for imaging?', a: 'Walk-ins for X-rays. CT, MRI, ultrasound require appointments.' },
     { q: 'How do I access parking?', a: 'From main entrance. B1 for patients, B2 for staff. Valet available.' },
     { q: 'What is on the Garden Floor?', a: 'Cafeteria, gift shop, prayer rooms, visitor lounges, healing garden.' },
@@ -72,7 +68,7 @@ const FAQPage: React.FC = () => {
           <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid md:grid-cols-3 gap-5 max-w-2xl mx-auto">
             {[
               { icon: MessageCircle, title: t('faq.help.chat'), desc: t('faq.help.chat.desc'), btn: t('faq.help.chat.btn'), variant: 'default' as const, href: '/contact' },
-              { icon: Phone, title: t('faq.help.emergency'), desc: t('faq.help.emergency.desc'), btn: '19999', variant: 'outline' as const, href: 'tel:19999' },
+              { icon: Phone, title: t('faq.help.callback'), desc: t('faq.help.callback.desc'), btn: t('faq.help.callback.btn'), variant: 'outline' as const, href: '/contact' },
               { icon: ArrowRight, title: t('faq.help.callback'), desc: t('faq.help.callback.desc'), btn: t('faq.help.callback.btn'), variant: 'outline' as const, href: '/contact' },
             ].map((item, i) => (
               <motion.div key={i} variants={fadeUp} whileHover={{ y: -3 }} className="premium-card p-6 text-center">

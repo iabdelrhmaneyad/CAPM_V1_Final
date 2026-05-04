@@ -48,6 +48,7 @@ const Header: React.FC = () => {
     { label: t('nav.laplaza'), href: '/laplaza' },
     { label: t('nav.services'), href: '/services' },
     { label: t('nav.doctors'), href: '/doctors' },
+    { label: t('nav.careers'), href: '/careers' },
     { label: t('nav.contact'), href: '/contact' },
   ];
 
@@ -98,13 +99,7 @@ const Header: React.FC = () => {
               </DropdownMenu>
             </div>
 
-            <a href="tel:16999" className={`header-utility-bar__phone font-bold transition-colors ${useDark ? 'text-foreground hover:text-accent' : 'text-white hover:text-accent'}`}>
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-destructive/20">
-                <Phone className="w-3 h-3 text-destructive animate-pulse" />
-              </div>
-              <span className="text-destructive font-bold text-sm">16999</span>
-              <span className={`${useDark ? 'text-muted-foreground' : 'text-white/50'} font-normal hidden sm:inline`}>24/7</span>
-            </a>
+
           </div>
         </div>
       </div>
@@ -139,7 +134,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 flex-nowrap">
             {mainNavItems.map((item) => (
               <Link
                 key={item.href}
@@ -168,9 +163,9 @@ const Header: React.FC = () => {
           {/* Search + CTA */}
           <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <SearchBar />
-            <Link to="/patient-portal">
+            <Link to="/contact">
               <Button className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-[10px] px-6 text-sm font-semibold shadow-sm">
-                {t('nav.patientPortal')}
+                {t('nav.contact')}
               </Button>
             </Link>
           </div>

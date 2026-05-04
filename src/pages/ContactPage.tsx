@@ -53,7 +53,7 @@ const ContactPage: React.FC = () => {
                 <info.icon className="w-5 h-5 text-accent mx-auto mb-3" />
                 <h3 className="font-semibold text-sm mb-1">{t(info.title)}</h3>
                 {info.icon === Phone ? (
-                  <a href={`tel:${t(info.content).replace(/\s/g, '')}`} className="text-muted-foreground text-xs hover:text-primary transition-colors">{t(info.content)}</a>
+                  <a href={`tel:${t(info.content).replace(/\s/g, '')}`} dir="ltr" className="text-muted-foreground text-xs hover:text-primary transition-colors block">{t(info.content)}</a>
                 ) : info.icon === Mail ? (
                   <a href={`mailto:${t(info.content)}`} className="text-muted-foreground text-xs hover:text-primary transition-colors">{t(info.content)}</a>
                 ) : (
@@ -88,7 +88,7 @@ const ContactPage: React.FC = () => {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="phone" className="text-sm">{t('contact.form.phone')}</Label>
-                    <Input id="phone" type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="rounded-[6px]" />
+                    <Input id="phone" type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="rounded-[6px]" dir="ltr" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="purpose" className="text-sm">{t('contact.form.purpose')}</Label>

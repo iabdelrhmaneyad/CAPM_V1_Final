@@ -8,27 +8,21 @@ import { Button } from '@/components/ui/button';
 import heroHospital from '@/assets/hero-hospital.jpg';
 import adminBuilding from '@/assets/admin-building.png';
 import hospitalInterior from '@/assets/hero-hospital-interior.jpg';
+import hospitalAerial from '@/assets/hero-hospital-aerial.jpg';
+import chairmanPortrait from '@/assets/chairman-portrait.png';
+import campusAerial from '@/assets/campus-aerial-day2.jpeg';
+import newsHks from '@/assets/news-ehcs-hks.jpg';
+import newsDental from '@/assets/news-ehcs-dental.webp';
+import newsArab from '@/assets/news-ehcs-arab.jpg';
 
 const LatestNews: React.FC = () => {
     const { t, language } = useLanguage();
 
-    const articles = language === 'ar'
-        ? [
-            { id: 1, title: 'كابيتال ميد تعلن عن إطلاق المرحلة الأولى', excerpt: 'المستشفى الجامعي يستقبل أول مرضاه.', date: '٧ يناير ٢٠٢٦', category: 'Announcements', image: heroHospital },
-            { id: 2, title: 'شراكة استراتيجية مع ميونخ هيلث', excerpt: 'اتفاقية تاريخية لإنشاء مركز تميز.', date: '٥ يناير ٢٠٢٦', category: 'Partnerships', image: adminBuilding },
-            { id: 3, title: 'وحدة القلب المتقدمة تحسن النتائج', excerpt: 'تحسن بنسبة ١٥٪ في أوقات التعافي.', date: '٢٨ ديسمبر ٢٠٢٥', category: 'Clinical', image: hospitalInterior },
-        ]
-        : language === 'fr'
-            ? [
-                { id: 1, title: 'CAPITALMED annonce le lancement de la Phase 1', excerpt: 'L\'hôpital universitaire accueille ses premiers patients.', date: '07 Jan 2026', category: 'Annonces', image: heroHospital },
-                { id: 2, title: 'Partenariat stratégique avec Munich Health', excerpt: 'Un accord historique pour la chirurgie robotique.', date: '05 Jan 2026', category: 'Partenariats', image: adminBuilding },
-                { id: 3, title: 'L\'unité cardiologique avancée améliore les résultats', excerpt: 'Amélioration de 15% des temps de récupération.', date: '28 Déc 2025', category: 'Clinique', image: hospitalInterior },
-            ]
-            : [
-                { id: 1, title: 'CAPITALMED Announces Phase 1 Launch', excerpt: 'The University Hospital welcomes its first patients.', date: '07 Jan 2026', category: 'Announcements', image: heroHospital },
-                { id: 2, title: 'Strategic Partnership with Munich Health', excerpt: 'A landmark agreement for robotic surgery training.', date: '05 Jan 2026', category: 'Partnerships', image: adminBuilding },
-                { id: 3, title: 'Advanced Cardiology Unit Improves Outcomes', excerpt: '15% improvement in recovery times.', date: '28 Dec 2025', category: 'Clinical', image: hospitalInterior },
-            ];
+    const articles = [
+        { id: 101, title: language === 'ar' ? 'د. حسن القلعة يشارك في قمة Arab Health 2025 في دبي' : 'Dr. Hassan El-Kalla at Arab Health 2025 Strategic Roundtable', excerpt: language === 'ar' ? 'شارك في مائدة مستديرة حول التحديات الاستراتيجية للرعاية الصحية بدعوة من Medtronic.' : 'Dr. El-Kalla participated in the Strategic Healthcare Challenges Roundtable in Dubai, invited by Medtronic.', date: language === 'ar' ? '١٦ فبراير ٢٠٢٥' : '16 Feb 2025', category: 'Partnerships', image: newsArab },
+        { id: 102, title: language === 'ar' ? 'فريق HKS يزور مشروع كابيتال ميد' : 'HKS Visited the CapitalMed Project', excerpt: language === 'ar' ? 'قام المهندس علاء حسون من HKS بجولة ميدانية مع فريق EHCS في موقع المشروع.' : 'Architect Ala Hason, Regional Business Development Director at HKS, toured the CapitalMed site with the EHCS team.', date: language === 'ar' ? '١١ فبراير ٢٠٢٥' : '11 Feb 2025', category: 'Partnerships', image: newsHks },
+        { id: 103, title: language === 'ar' ? 'فريق أسنان كابيتال ميد يزور معرض Planmeca في فنلندا' : 'CapitalMed Dental Team Visits Planmeca Showroom in Finland', excerpt: language === 'ar' ? 'تلقّى الفريق دعوة لزيارة معرض PLANMECA في فنلندا، حيث اطّلع على أحدث معدات طب الأسنان.' : 'The dental team visited the PLANMECA showroom in Finland, hosted by CONCEPT Co. and CEO Mr. Hikki.', date: language === 'ar' ? '١٦ يناير ٢٠٢٥' : '16 Jan 2025', category: 'Partnerships', image: newsDental },
+    ];
 
     return (
         <section className="py-16 md:py-24 bg-muted/30">

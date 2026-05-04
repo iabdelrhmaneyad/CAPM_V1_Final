@@ -37,11 +37,9 @@ const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
     { icon: Plane, label: t('nav.medicalTourism'), href: '/medical-tourism' },
     { icon: FlaskConical, label: t('nav.research'), href: '/research' },
     { icon: Handshake, label: t('nav.partnerships'), href: '/partnerships' },
-    { icon: Layers, label: t('nav.developmentPhases'), href: '/development-phases' },
     { icon: TrendingUp, label: t('nav.investment'), href: '/investment' },
     { icon: Shield, label: t('nav.insurance'), href: '/insurance' },
     { icon: Newspaper, label: t('nav.news'), href: '/news' },
-    { icon: Briefcase, label: t('nav.careers'), href: '/careers' },
     { icon: MapPin, label: t('nav.location'), href: '/location' },
     { icon: HelpCircle, label: t('nav.faq'), href: '/faq' },
   ];
@@ -90,15 +88,6 @@ const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
           ))}
 
           <Separator className="my-3" />
-
-          {/* Patient Portal CTA */}
-          <Link
-            to="/patient-portal"
-            onClick={onClose}
-            className="flex items-center gap-3 mx-3 px-4 py-3 rounded-xl bg-accent text-accent-foreground font-semibold transition-all duration-200 hover:bg-accent/90"
-          >
-            <span className="text-sm">{t('nav.patientPortal')}</span>
-          </Link>
 
           <Separator className="my-3" />
 

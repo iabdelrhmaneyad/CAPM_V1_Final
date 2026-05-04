@@ -6,8 +6,8 @@ import Services from '@/components/Services';
 import About from '@/components/About';
 import Pillars from '@/components/Pillars';
 import HotlineBar from '@/components/HotlineBar';
-import SuccessStories from '@/components/SuccessStories';
 import LatestNews from '@/components/LatestNews';
+import ChairmanQuote from '@/components/ChairmanQuote';
 
 const Index: React.FC = () => {
   return (
@@ -18,13 +18,13 @@ const Index: React.FC = () => {
     >
       <main>
         <Hero />
-        <Pillars />
         <Stats />
+        <Pillars />
         <Services />
         <HotlineBar />
         <About />
+        <ChairmanQuote />
         <LatestNews />
-        <SuccessStories />
       </main>
     </motion.div>
   );

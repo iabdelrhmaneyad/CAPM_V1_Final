@@ -12,15 +12,15 @@ const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, tra
 const InvestmentPage: React.FC = () => {
   const { t, language } = useLanguage();
   const stats = [
-    { value: '144', label: t('investment.stats.acres') },
+    { value: '140', label: t('investment.stats.acres') },
     { value: '4k+', label: t('investment.stats.beds') },
     { value: '19', label: t('investment.stats.centres') },
     { value: '70', label: t('investment.stats.theaters') },
   ];
   const opportunities = [
-    { icon: GraduationCap, title: t('investment.opp.academic'), desc: t('investment.opp.academic.desc'), items: language === 'ar' ? ['برامج درجات مشتركة', 'تبادل الطلاب'] : ['Joint Degree Programs', 'Student Exchange'] },
-    { icon: Stethoscope, title: t('investment.opp.clinical'), desc: t('investment.opp.clinical.desc'), items: language === 'ar' ? ['إدارة مركز الأورام', 'خدمات إعادة التأهيل'] : ['Oncology Center Management', 'Rehabilitation Services'] },
-    { icon: FlaskConical, title: t('investment.opp.rnd'), desc: t('investment.opp.rnd.desc'), items: language === 'ar' ? ['التجارب السريرية المرحلة I-IV', 'البحث الجينومي'] : ['Clinical Trials Phase I-IV', 'Genomic Research'] },
+    { icon: GraduationCap, title: t('investment.opp.academic'), desc: t('investment.opp.academic.desc'), items: [t('investment.opp.academic.item1'), t('investment.opp.academic.item2')] },
+    { icon: Stethoscope, title: t('investment.opp.clinical'), desc: t('investment.opp.clinical.desc'), items: [t('investment.opp.clinical.item1'), t('investment.opp.clinical.item2')] },
+    { icon: FlaskConical, title: t('investment.opp.rnd'), desc: t('investment.opp.rnd.desc'), items: [t('investment.opp.rnd.item1'), t('investment.opp.rnd.item2')] },
   ];
 
   return (
@@ -60,6 +60,47 @@ const InvestmentPage: React.FC = () => {
               </motion.div>
             ))}
           </motion.div>
+          {/* Market Opportunity */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <p className="section-label">{t('investment.market.label')}</p>
+            <h2 className="section-title">{t('investment.market.title')}</h2>
+            <p className="section-subtitle">{t('investment.market.subtitle')}</p>
+          </motion.div>
+          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+            {[
+              { value: '130M+', label: t('investment.market.stat1') },
+              { value: '82%', label: t('investment.market.stat2') },
+              { value: '10.8%', label: t('investment.market.stat3') },
+              { value: 'EGP 53B+', label: t('investment.market.stat4') },
+              { value: '10.6M', label: t('investment.market.stat5') },
+              { value: '16%', label: t('investment.market.stat6') },
+            ].map((item, i) => (
+              <motion.div key={i} variants={fadeUp} whileHover={{ y: -3 }} className="premium-card p-5 text-center">
+                <p className="text-2xl font-bold text-primary mb-1">{item.value}</p>
+                <p className="text-xs text-muted-foreground">{item.label}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Competitive Advantages */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12 mt-20">
+            <p className="section-label">{t('investment.adv.label')}</p>
+            <h2 className="section-title">{t('investment.adv.title')}</h2>
+          </motion.div>
+          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid md:grid-cols-2 gap-5 mb-20">
+            {[
+              { title: t('investment.adv1.title'), desc: t('investment.adv1.desc') },
+              { title: t('investment.adv2.title'), desc: t('investment.adv2.desc') },
+              { title: t('investment.adv3.title'), desc: t('investment.adv3.desc') },
+              { title: t('investment.adv4.title'), desc: t('investment.adv4.desc') },
+            ].map((adv, i) => (
+              <motion.div key={i} variants={fadeUp} whileHover={{ y: -3 }} className="premium-card p-6">
+                <h3 className="font-semibold mb-2">{adv.title}</h3>
+                <p className="text-muted-foreground text-sm">{adv.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="section-title">{t('investment.smart.title')}</h2>
           </motion.div>
@@ -72,11 +113,26 @@ const InvestmentPage: React.FC = () => {
               </motion.div>
             ))}
           </motion.div>
+
+
+
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             className="bg-primary/5 border border-primary/15 rounded-xl p-6 md:p-10 text-center">
             <h2 className="text-xl md:text-2xl font-bold mb-5">{t('investment.cta.title')}</h2>
-            <div className="flex justify-center">
-              <Link to="/contact" className="w-full sm:w-auto"><Button size="lg" className="rounded-[8px] w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground">{t('nav.contact')}</Button></Link>
+            <div className="flex flex-col items-center justify-center gap-4">
+              <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
+                <Link to="/contact" className="w-full sm:w-auto">
+                  <Button size="lg" className="rounded-[8px] w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                    {t('nav.contact')}
+                  </Button>
+                </Link>
+                <Button variant="outline" size="lg" className="rounded-[8px] w-full sm:w-auto border-primary/20 hover:bg-primary/5">
+                  {t('investment.cta.download')}
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground mt-2">
+                {t('investment.cta.emailLabel')} <a href="mailto:investing@capitalmed.eg" className="text-primary hover:underline font-medium">investing@capitalmed.eg</a>
+              </p>
             </div>
           </motion.div>
         </section>

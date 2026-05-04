@@ -1,8 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Microscope, Stethoscope, Cpu, Landmark, Activity, Building2, Barcode, Award, BookOpen } from 'lucide-react';
+import { GraduationCap, Microscope, Stethoscope, Cpu, Landmark, Activity, Building2, Barcode, Award, BookOpen, Zap, Thermometer, Radio } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/contexts/LanguageContext';
+
+const partnerLogos = Array.from({ length: 20 }, (_, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  return new URL(`../assets/partner-logo-${n}.png`, import.meta.url).href;
+});
 
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
@@ -36,6 +41,9 @@ const PartnershipsPage: React.FC = () => {
     { icon: Barcode, color: 'from-[hsl(193,100%,42%)] to-[hsl(193,100%,30%)]', name: 'GS1 Egypt', desc: isAr ? 'جي إس وان مصر — المعايير العالمية' : 'GS1 Egypt — Global Standards' },
     { icon: Award, color: 'from-primary to-[hsl(193,100%,30%)]', name: isAr ? 'الجمعية المصرية للجودة في الرعاية الصحية' : 'Egyptian Society for Quality in Health Care', desc: isAr ? 'ESQua — الجودة في الرعاية الصحية' : 'ESQua – Quality in Health Care' },
     { icon: BookOpen, color: 'from-accent to-[hsl(40,85%,33%)]', name: isAr ? 'مؤسسة المستقبل للتعليم والتدريب' : 'Futures Foundation', desc: isAr ? 'للتعليم والتدريب والتنمية' : 'Education Training & Development' },
+    { icon: Zap, color: 'from-[hsl(220,80%,45%)] to-[hsl(220,80%,30%)]', name: 'Johnson Controls', desc: isAr ? 'أنظمة البناء الذكي والبنية التحتية' : 'Smart Building Systems & Infrastructure' },
+    { icon: Thermometer, color: 'from-[hsl(193,100%,35%)] to-[hsl(193,100%,22%)]', name: 'Tabreed', desc: isAr ? 'خدمات التبريد المركزي والطاقة' : 'District Cooling & Energy Services' },
+    { icon: Radio, color: 'from-[hsl(210,70%,40%)] to-[hsl(210,70%,25%)]', name: 'Siemens', desc: isAr ? 'التقنيات الطبية والبنية التحتية الرقمية' : 'Medical Technologies & Digital Infrastructure' },
   ];
 
   return (
@@ -114,6 +122,61 @@ const PartnershipsPage: React.FC = () => {
               </motion.div>
             ))}
           </motion.div>
+        </section>
+
+        {/* Partner Logos Grid */}
+        <section className="py-20 bg-muted/40">
+          <div className="container mx-auto px-6">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+              <p className="section-label">{isAr ? 'شركاؤنا' : 'Our Partners'}</p>
+              <h2 className="section-title">{isAr ? 'شبكة الشركاء' : 'Partner Network'}</h2>
+            </motion.div>
+            <div className="relative overflow-hidden py-10">
+              <div className="flex w-full">
+                <motion.div 
+                  className="flex gap-8 shrink-0 px-4"
+                  animate={{ x: [0, "-50%"] }}
+                  transition={{
+                    duration: 40,
+                    ease: "linear",
+                    repeat: Infinity,
+                  }}
+                >
+                  {[...partnerLogos, ...partnerLogos, ...partnerLogos].map((src, i) => (
+                    <div 
+                      key={i} 
+                      className="premium-card flex items-center justify-center p-6 w-48 h-28 shrink-0 bg-white shadow-sm"
+                    >
+                      <img
+                        src={src}
+                        alt={`Partner Logo ${i}`}
+                        className="max-h-14 max-w-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+                      />
+                    </div>
+                  ))}
+                </motion.div>
+              </div>
+              {/* Fade edges */}
+              <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-muted/40 to-transparent z-10"></div>
+              <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-muted/40 to-transparent z-10"></div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="py-20">
+          <div className="container mx-auto px-6">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-primary/5 border border-primary/15 rounded-xl p-8 text-center max-w-3xl mx-auto">
+              <h3 className="text-lg font-bold mb-3">{isAr ? 'تواصل معنا للشراكات' : 'Partner With Us'}</h3>
+              <p className="text-muted-foreground text-sm mb-4">
+                {isAr ? 'لمناقشة فرص الشراكة، يرجى التواصل مع فريق الشراكات الخاص بنا.' : 'To discuss partnership opportunities, please reach out to our partnerships team.'}
+              </p>
+              <a href="mailto:partnerships@capitalmed.com.eg" className="inline-flex items-center gap-2 text-primary hover:underline font-medium">
+                <Building2 className="w-4 h-4" />
+                partnerships@capitalmed.com.eg
+              </a>
+            </motion.div>
+          </div>
         </section>
       </main>
 

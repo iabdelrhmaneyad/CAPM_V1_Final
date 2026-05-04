@@ -13,13 +13,13 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } }
 
 const DevelopmentPhasesPage: React.FC = () => {
   const { t, language } = useLanguage();
-  const stats = [{ value: '$1.2B', label: t('dev.stats.investment') }, { value: '577K', label: t('dev.stats.area') }, { value: '4,000+', label: t('dev.stats.beds') }, { value: '2030', label: t('dev.stats.completion') }];
+  const stats = [{ value: 'EGP 1.4B', label: t('dev.stats.investment') }, { value: '140 Acres', label: t('dev.stats.area') }, { value: '4,000+', label: t('dev.stats.beds') }, { value: '2030', label: t('dev.stats.completion') }];
   const phases = [
-    { number: 1, title: t('dev.phase1.title'), period: t('dev.phase1.period'), status: t('dev.phase1.status'), desc: t('dev.phase1.desc'), image: hospitalPhase1, items: language === 'ar' ? ['مستشفى جامعي بـ ١٢٠٠ سرير', 'مركز البحث والتعليم', 'مركز إعادة التأهيل', 'المرافق المركزية'] : ['1,200-bed University Hospital', 'Research & Education Center', 'Rehabilitation Center', 'Central Utilities'], statusType: 'completed' as const },
-    { number: 2, title: t('dev.phase2.title'), period: t('dev.phase2.period'), status: t('dev.phase2.status'), desc: t('dev.phase2.desc'), image: hospitalPhase2, items: language === 'ar' ? ['مركز القلب', 'معهد الأورام', 'مركز علوم الأعصاب', 'الفندق الطبي'] : ['Cardiac Center', 'Oncology Institute', 'Neuroscience Center', 'Medical Hotel'], statusType: 'inProgress' as const },
-    { number: 3, title: t('dev.phase3.title'), period: t('dev.phase3.period'), status: t('dev.phase3.status'), desc: t('dev.phase3.desc'), image: ecosystem3, items: language === 'ar' ? ['مستشفى النساء والأطفال', 'منتجع العافية', 'حرم التعليم الطبي', 'المنطقة التجارية'] : ['Women & Children Hospital', 'Wellness Resort', 'Medical Education Campus', 'Commercial District'], statusType: 'planned' as const },
+    { number: 1, title: t('dev.phase1.title'), period: t('dev.phase1.period'), status: t('dev.phase1.status'), desc: t('dev.phase1.desc'), image: hospitalPhase1, items: language === 'ar' ? ['مستشفى لا بلازا — ٢٢٠ سرير، ٤ غرف عمليات', 'مجمع المستشفى الجامعي — ٥٣٢ سرير', '١٠٨ وحدة عناية مركزة، ٢٣ غرفة عمليات', 'معايير JCI وارتباط بكلية طب جامعة بدر'] : ['La Plaza Hospital — 220 beds, 4 ORs, 36 clinics', 'University Hospital Complex — 532 beds', '108 ICUs, 23 Operating Rooms, 36 emergency beds', 'JCI-certified, integrated with Badr University Faculty of Medicine'], statusType: 'inProgress' as const },
+    { number: 2, title: t('dev.phase2.title'), period: t('dev.phase2.period'), status: t('dev.phase2.status'), desc: t('dev.phase2.desc'), image: hospitalPhase2, items: language === 'ar' ? ['معهد القلب والجهاز التنفسي', 'معهد الأورام', 'معهد علم الأعصاب والجراحة', 'معهد الزرع ومعهد الصحة السلوكية والنفسية'] : ['Cardio Pulmonary Institute', 'Oncology Institute', 'Neurology & Neurosurgery Institute', 'Transplant & Behavioral Health Institutes'], statusType: 'inProgress' as const },
+    { number: 3, title: t('dev.phase3.title'), period: t('dev.phase3.period'), status: t('dev.phase3.status'), desc: t('dev.phase3.desc'), image: ecosystem3, items: language === 'ar' ? ['معهد المرأة والأطفال', 'مركز إعادة التأهيل والعافية', 'مجمع الفندق والسكن', 'منطقة التجزئة وأسلوب الحياة'] : ['Women & Children Institute', 'Rehab & Wellness Center', 'Hotel & Residential Complex', 'Retail & Lifestyle Zone'], statusType: 'planned' as const },
   ];
-  const milestones = language === 'ar' ? [{ year: '٢٠٢١', event: 'وضع حجر الأساس' }, { year: '٢٠٢٢', event: 'مرحلة ما قبل الإطلاق' }, { year: '٢٠٢٣', event: 'الإطلاق الرسمي لكابيتال ميد' }, { year: '٢٠٢٥', event: 'استقبال أول المرضى' }, { year: '٢٠٣٠', event: 'تشغيل المدينة بالكامل' }] : [{ year: '2021', event: 'Project Groundbreaking' }, { year: '2022', event: 'Pre-Launch Phase' }, { year: '2023', event: 'Official CAPITALMED Launch' }, { year: '2025', event: 'First Patients Admitted' }, { year: '2030', event: 'Full City Operational' }];
+  const milestones = language === 'ar' ? [{ year: '٢٠٢١', event: 'تأسيس EHCS — حجر الأساس لمشروع كابيتال ميد' }, { year: '٢٠٢٢', event: 'اعتماد تصميم HKS ومعايير JCI' }, { year: '٢٠٢٣', event: 'انطلاق أعمال البناء في مدينة بدر' }, { year: '٢٠٢٥', event: 'إطلاق المرحلة الأولى — مستشفى لا بلازا (الربع الرابع)' }, { year: '٢٠٣٠', event: 'تشغيل المدينة الطبية بالكامل' }] : [{ year: '2021', event: 'EHCS established — CapitalMed groundbreaking' }, { year: '2022', event: 'HKS design finalized, JCI standards adopted' }, { year: '2023', event: 'Construction begins in Badr City' }, { year: '2025', event: 'Phase One launch — La Plaza Hospital & UHC (Q4)' }, { year: '2030', event: 'Full Healthcare City Operational' }];
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-screen bg-background">
@@ -27,6 +27,12 @@ const DevelopmentPhasesPage: React.FC = () => {
       <main>
         <section className="page-hero">
           <div className="container mx-auto px-6 relative z-10 text-center">
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-5">
+              <span className="inline-flex items-center gap-1.5 bg-blue-500/90 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                Coming Soon
+              </span>
+            </motion.div>
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="mb-5">
               <p className="text-accent text-sm font-medium mb-1">70%</p>
               <Progress value={70} className="max-w-xs mx-auto mb-1 [&>div]:bg-accent" />

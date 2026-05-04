@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Mail, Clock, Facebook, Twitter, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Link } from 'react-router-dom';
 import capitalmedLogo from '@/assets/light_logo.svg';
@@ -25,11 +25,8 @@ const Footer: React.FC = () => {
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#' },
-    { icon: Twitter, href: '#' },
-    { icon: Instagram, href: '#' },
-    { icon: Linkedin, href: '#' },
-    { icon: Youtube, href: '#' },
+    { icon: Instagram, href: 'https://www.instagram.com/capitalmed_medical.city/', label: 'Instagram' },
+    { icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61574276725513', label: 'Facebook' },
   ];
 
   return (
@@ -42,11 +39,9 @@ const Footer: React.FC = () => {
             <img
               src={capitalmedLogo}
               alt="CapitalMed"
-              className="h-16 w-auto object-contain mb-6"
+              className="h-24 w-auto object-contain mb-8"
             />
-            <p className="text-white text-sm leading-relaxed mb-6">
-              {t('footer.description')}
-            </p>
+            {/* Brand description removed */}
             <div className="flex gap-2">
               {socialLinks.map((social, index) => {
                 const Icon = social.icon;
@@ -54,9 +49,9 @@ const Footer: React.FC = () => {
                   <a
                     key={index}
                     href={social.href}
-                    className="w-9 h-9 rounded-full border border-white flex items-center justify-center text-accent hover:text-white hover:border-accent hover:bg-accent transition-colors"
+                    className="w-12 h-12 rounded-full border border-white flex items-center justify-center text-accent hover:text-white hover:border-accent hover:bg-accent transition-all duration-300 hover:scale-110"
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-6 h-6" />
                   </a>
                 );
               })}
@@ -71,9 +66,7 @@ const Footer: React.FC = () => {
                 { label: t('nav.about'), href: '/about' },
                 { label: t('nav.services'), href: '/services' },
                 { label: t('nav.doctors'), href: '/doctors' },
-                { label: t('nav.medicalTourism'), href: '/medical-tourism' },
                 { label: t('nav.research'), href: '/research' },
-                { label: t('nav.patientPortal'), href: '/patient-portal' },
                 { label: t('nav.contact'), href: '/contact' },
               ].map((link, index) => (
                 <li key={index}>
@@ -90,12 +83,9 @@ const Footer: React.FC = () => {
             <h3 className="font-semibold text-sm uppercase tracking-wider mb-6">{t('footer.services')}</h3>
             <ul className="space-y-3">
               {[
-                { label: t('services.emergency.title'), href: '/services' },
-                { label: t('services.surgery.title'), href: '/services' },
-                { label: t('services.cardiology.title'), href: '/services' },
-                { label: t('services.oncology.title'), href: '/services' },
-                { label: t('services.neurology.title'), href: '/services' },
+                { label: t('services.internal.title'), href: '/services' },
                 { label: t('services.pediatrics.title'), href: '/services' },
+                { label: t('services.obgyn.title'), href: '/services' },
               ].map((service, index) => (
                 <li key={index}>
                   <Link to={service.href} className="text-white hover:text-accent text-sm transition-colors">
@@ -118,7 +108,7 @@ const Footer: React.FC = () => {
                   <li key={index} className="flex items-start gap-3">
                     <Icon className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                     {isPhone ? (
-                      <a href={`tel:${item.text.replace(/\s/g, '')}`} className="text-white text-sm hover:text-accent transition-colors">{item.text}</a>
+                      <a href={`tel:${item.text.replace(/\s/g, '')}`} dir="ltr" className="text-white text-sm hover:text-accent transition-colors">{item.text}</a>
                     ) : isEmail ? (
                       <a href={`mailto:${item.text}`} className="text-white text-sm hover:text-accent transition-colors">{item.text}</a>
                     ) : (
@@ -128,6 +118,7 @@ const Footer: React.FC = () => {
                 );
               })}
             </ul>
+
           </div>
         </div>
       </div>

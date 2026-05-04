@@ -25,7 +25,7 @@ import LocationPage from "./pages/LocationPage";
 import FAQPage from "./pages/FAQPage";
 import CampusMapPage from "./pages/CampusMapPage";
 import HealthcarePage from "./pages/HealthcarePage";
-import PatientPortalPage from "./pages/PatientPortalPage";
+
 import LaplazaPage from "./pages/LaplazaPage";
 import NotFound from "./pages/NotFound";
 import Chatbot from "@/components/Chatbot";
@@ -63,7 +63,6 @@ const App = () => (
                 <Route path="/faq" element={<FAQPage />} />
                 <Route path="/campus-map" element={<CampusMapPage />} />
                 <Route path="/healthcare" element={<HealthcarePage />} />
-                <Route path="/patient-portal" element={<PatientPortalPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>

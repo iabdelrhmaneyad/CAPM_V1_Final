@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { MapPin, ChevronLeft, ChevronRight, Briefcase } from 'lucide-react';
+import { MapPin, ChevronLeft, ChevronRight, Briefcase, Landmark, Banknote, BedDouble, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,20 @@ const heroSlides = [
   { image: heroImage4 },
   { image: heroImage5 },
 ];
+
+const heroStats = [
+  { key: 'hero.stats.area', icon: Landmark },
+  { key: 'hero.stats.investment', icon: Banknote },
+  { key: 'hero.stats.beds', icon: BedDouble },
+  { key: 'hero.stats.specialties', icon: Stethoscope },
+];
+
+// Splits a figure like "140+ Acres" or "4 000+ lits" into its number and label.
+function splitStat(text: string) {
+  const match = text.match(/^([~$+]?[\d٠-٩][\d٠-٩.,\s]*\+?)\s*(.*)$/);
+  if (!match) return { value: text, label: '' };
+  return { value: match[1].trim(), label: match[2].trim() };
+}
 
 const Hero: React.FC = () => {
   const { t, isRTL } = useLanguage();
@@ -87,10 +101,38 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="mb-8 text-lg font-light text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:mb-10 sm:text-xl md:text-2xl"
+              className="mb-6 text-lg font-light text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:mb-8 sm:text-xl md:text-2xl"
             >
               {t('hero.tagline')}
             </motion.p>
+
+            {/* Key figures */}
+            <motion.ul
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="mb-8 grid max-w-2xl grid-cols-2 gap-3 sm:mb-10 sm:grid-cols-4 sm:gap-4 lg:max-w-md lg:grid-cols-2 xl:max-w-2xl xl:grid-cols-4"
+            >
+              {heroStats.map(({ key, icon: Icon }) => {
+                const { value, label } = splitStat(t(key));
+                return (
+                  <li
+                    key={key}
+                    className="flex min-w-0 flex-col items-start rounded-xl border border-white/20 bg-white/10 p-3 shadow-lg backdrop-blur-md sm:p-4"
+                  >
+                    <Icon className="mb-2 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                    <span className="text-2xl font-bold leading-none text-white tabular-nums drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-3xl">
+                      {value}
+                    </span>
+                    {label && (
+                      <span className="mt-1.5 text-xs font-semibold leading-snug text-white/80 sm:text-sm">
+                        {label}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </motion.ul>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}

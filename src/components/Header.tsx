@@ -134,7 +134,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 flex-nowrap">
+          <nav className="hidden xl:flex items-center gap-1 flex-nowrap">
             {mainNavItems.map((item) => (
               <Link
                 key={item.href}
@@ -161,7 +161,7 @@ const Header: React.FC = () => {
           </nav>
 
           {/* Search + CTA */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             <SearchBar />
             <Link to="/contact">
               <Button className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-[10px] px-6 text-sm font-semibold shadow-sm">
@@ -171,7 +171,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Mobile: Search + Menu */}
-          <div className="flex lg:hidden items-center gap-2 sm:gap-3">
+          <div className="flex xl:hidden items-center gap-2 sm:gap-3">
             <SearchBar />
             <Button
               variant="ghost"

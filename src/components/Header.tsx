@@ -42,6 +42,19 @@ const Header: React.FC = () => {
     setIsMegaMenuOpen(false);
   }, [location.pathname]);
 
+  // Publish the header's real height as --site-header-h so full-screen pages
+  // (like the campus map) can place their controls below it at every screen size.
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => document.documentElement.style.setProperty('--site-header-h', `${el.offsetHeight}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const mainNavItems = [
     { label: t('nav.home'), href: '/' },
     { label: t('nav.about'), href: '/about' },
@@ -61,18 +74,21 @@ const Header: React.FC = () => {
     megaMenuTimeout.current = setTimeout(() => setIsMegaMenuOpen(false), 200);
   };
 
-  const useDark = isScrolled || isReadingMode;
+  // The campus map has no dark hero image behind the header, so keep the header solid there.
+  const isSolid = isScrolled || location.pathname === '/campus-map';
+  const useDark = isSolid || isReadingMode;
   const textColor = useDark
     ? 'text-foreground'
     : 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]';
   const hoverColor = useDark ? 'hover:text-foreground/70' : 'hover:text-white/70';
   const headerClasses = [
     'site-header fixed inset-x-0 top-0 z-50 transition-all duration-300',
-    isScrolled ? 'site-header--scrolled' : 'site-header--top',
+    isSolid ? 'site-header--scrolled' : 'site-header--top',
   ].join(' ');
 
   return (
     <motion.header
+      ref={headerRef}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}

@@ -548,7 +548,7 @@ const CampusMapPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background overflow-hidden">
-      <div className="relative h-screen pt-16">
+      <div className="relative h-screen">
         {/* ─── 3D Canvas ─── */}
         <Canvas shadows camera={{ position: [0, 60, 80], fov: 45 }} className="absolute inset-0"
           dpr={[1, 1.5]}
@@ -578,7 +578,7 @@ const CampusMapPage: React.FC = () => {
 
         {/* ─── Search Bar ─── */}
         <motion.div initial={{ y: -50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3, type: 'spring' }}
-          className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-4">
+          className="absolute top-[calc(var(--site-header-h,8rem)+0.75rem)] inset-x-0 mx-auto z-30 w-full max-w-md px-4">
           <div className="relative backdrop-blur-xl bg-white/75 border border-white/60 rounded-2xl shadow-lg">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
@@ -613,7 +613,7 @@ const CampusMapPage: React.FC = () => {
         <AnimatePresence>
           {isVirtualTour && (
             <motion.div initial={{ y: -50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -50, opacity: 0 }}
-              className="absolute top-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-4">
+              className="absolute top-[calc(var(--site-header-h,8rem)+1rem)] inset-x-0 mx-auto z-40 w-full max-w-sm px-4">
               <div className="backdrop-blur-xl bg-white/95 border border-white/50 rounded-2xl p-5 shadow-2xl text-center relative overflow-hidden">
                 <Badge variant="outline" className="mb-3 bg-accent/10 text-accent border-accent/20">
                   <Video className="w-3 h-3 mr-1" /> {t('map.virtualTour')}
@@ -678,7 +678,7 @@ const CampusMapPage: React.FC = () => {
         <AnimatePresence>
           {showDirectory && (
             <motion.div initial={{ x: -320, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -320, opacity: 0 }} transition={{ type: 'spring', damping: 25 }}
-              className={`absolute top-16 bottom-0 z-20 w-72 backdrop-blur-xl bg-white/85 shadow-xl flex flex-col ${isAr ? 'right-0 md:right-[175px] border-l' : 'left-0 md:left-[175px] border-r'} border-white/50`}>
+              className={`absolute top-[var(--site-header-h,8rem)] bottom-0 z-20 w-72 backdrop-blur-xl bg-white/85 shadow-xl flex flex-col ${isAr ? 'right-0 md:right-[175px] border-l' : 'left-0 md:left-[175px] border-r'} border-white/50`}>
               <div className="flex items-center justify-between px-4 py-3 border-b border-border/30">
                 <h3 className="text-sm font-bold">{t('map.campusDirectory')}</h3>
                 <div className="flex items-center gap-2">
@@ -731,7 +731,7 @@ const CampusMapPage: React.FC = () => {
         <AnimatePresence>
           {navigatingTo && !arrived && (
             <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-sm px-4">
+              className="absolute bottom-4 inset-x-0 mx-auto z-30 w-full max-w-sm px-4">
               <div className="backdrop-blur-xl bg-white/85 border border-white/50 rounded-2xl p-4 shadow-xl">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-xl text-white text-sm font-bold flex items-center justify-center shrink-0"
@@ -763,7 +763,7 @@ const CampusMapPage: React.FC = () => {
         <AnimatePresence>
           {arrived && navigatingTo && (
             <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-sm px-4">
+              className="absolute bottom-4 inset-x-0 mx-auto z-30 w-full max-w-sm px-4">
               <div className="backdrop-blur-xl bg-white/90 border border-white/50 rounded-2xl p-4 shadow-xl text-center">
                 <p className="text-sm font-bold text-foreground mb-0.5">✅ {isAr ? `وصلت إلى ${navigatingTo.shortName}` : `Arrived at ${navigatingTo.shortName}`}</p>
                 <p className="text-xs text-muted-foreground mb-3">{navigatingTo.hours}</p>

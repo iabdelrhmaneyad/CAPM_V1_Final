@@ -16,33 +16,11 @@ const heroSlides = [
   { image: heroImage5 },
 ];
 
-const OPENING_DATE = new Date('2026-07-01T00:00:00');
-
-function useCountdown(target: Date) {
-  const calc = () => {
-    const diff = target.getTime() - Date.now();
-    if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-    return {
-      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((diff / (1000 * 60)) % 60),
-      seconds: Math.floor((diff / 1000) % 60),
-    };
-  };
-  const [time, setTime] = useState(calc);
-  useEffect(() => {
-    const id = setInterval(() => setTime(calc()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return time;
-}
-
 const Hero: React.FC = () => {
   const { t, isRTL } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true });
-  const countdown = useCountdown(OPENING_DATE);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -53,8 +31,6 @@ const Hero: React.FC = () => {
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-
-  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section
@@ -111,39 +87,10 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="mb-4 text-lg font-light text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:mb-5 sm:text-xl md:text-2xl"
+              className="mb-8 text-lg font-light text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:mb-10 sm:text-xl md:text-2xl"
             >
               {t('hero.tagline')}
             </motion.p>
-
-
-
-            {/* Opening Countdown */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="mb-8 sm:mb-10"
-            >
-              <p className="text-white/80 text-base sm:text-lg lg:text-xl uppercase tracking-[0.2em] mb-4 font-semibold">
-                {isRTL ? 'العد التنازلي للافتتاح — ١ يوليو ٢٠٢٦' : 'Opening Countdown — July 1, 2026'}
-              </p>
-              <div className="flex gap-3 sm:gap-6">
-                {[
-                  { value: pad(countdown.days), label: isRTL ? 'يوم' : 'Days' },
-                  { value: pad(countdown.hours), label: isRTL ? 'ساعة' : 'Hours' },
-                  { value: pad(countdown.minutes), label: isRTL ? 'دقيقة' : 'Minutes' },
-                  { value: pad(countdown.seconds), label: isRTL ? 'ثانية' : 'Seconds' },
-                ].map((unit) => (
-                  <div key={unit.label} className="flex flex-col items-center bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-4 py-3 sm:px-6 sm:py-4 min-w-[80px] sm:min-w-[120px] shadow-lg">
-                    <span className="text-white font-bold text-3xl sm:text-5xl md:text-6xl leading-none tabular-nums drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-                      {unit.value}
-                    </span>
-                    <span className="text-white/80 text-[10px] sm:text-xs uppercase tracking-widest mt-2 font-semibold">{unit.label}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
